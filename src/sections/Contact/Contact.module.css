@@ -1,0 +1,103 @@
+.section {
+  display: grid;
+  gap: var(--space-7);
+  margin: var(--space-8) var(--page-gutter) 0;
+  padding-block: var(--space-8) var(--space-9);
+  border-top: 1.5px solid var(--color-text);
+  scroll-margin-top: var(--header-height);
+}
+
+/* The core sample is a cutout: it lies straight on the log paper in both themes. */
+.tray {
+  margin: 0;
+}
+
+.tray img {
+  width: 100%;
+  height: auto;
+}
+
+.body {
+  max-width: 760px;
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.lead {
+  margin-top: var(--space-3);
+  max-width: 56ch;
+  color: var(--color-text-muted);
+}
+
+.emailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.email {
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-ui) ease;
+}
+
+.copy:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    border-color: var(--color-link);
+  }
+}
+
+.status {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 1081px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .tray {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy:active {
+    transform: none;
+  }
+}

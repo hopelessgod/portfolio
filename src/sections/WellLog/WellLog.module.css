@@ -1,0 +1,808 @@
+/* ───────── Log sheet layout ───────── */
+
+.log {
+  --track-head-height: 56px;
+  /* Width of the description column; the three curve tracks share the rest. */
+  --remarks: 58%;
+
+  display: grid;
+  grid-template-columns: var(--log-aside) var(--log-depth) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  padding-inline: var(--page-gutter);
+  padding-top: calc(var(--header-height) + var(--space-7));
+}
+
+.aside {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-right: var(--space-6);
+}
+
+.logHead {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: var(--space-5);
+  scroll-margin-top: var(--header-height);
+}
+
+.logTitle {
+  font-size: var(--text-2xl);
+}
+
+.lead {
+  margin-top: var(--space-3);
+  max-width: 62ch;
+  color: var(--color-text-muted);
+}
+
+/* ───────── Track header (sticky) ───────── */
+
+.trackHead {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  position: sticky;
+  top: var(--header-height);
+  z-index: 4;
+  align-self: start;
+  display: grid;
+  grid-template-columns: var(--log-depth) minmax(0, 1fr);
+  background-color: var(--color-bg);
+  border-block: 1.5px solid var(--color-text);
+  border-inline: 1.5px solid var(--color-text);
+}
+
+.depthUnit {
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  border-right: 1px solid var(--color-grid-major);
+}
+
+.trackNames {
+  display: grid;
+  grid-template-columns: var(--remarks) repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.trackNames li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: var(--track-head-height);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-right: 1px solid var(--color-grid-major);
+}
+
+.trackNames li:last-child {
+  border-right: 0;
+}
+
+.trackNames li.remarksName {
+  display: flex;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.trackShort {
+  display: none;
+}
+
+.trackSwatch {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--swatch);
+}
+
+.trackNames li[data-track='interface'] {
+  --swatch: var(--color-curve-interface);
+}
+
+.trackNames li[data-track='data'] {
+  --swatch: var(--color-curve-data);
+}
+
+.trackNames li[data-track='quality'] {
+  --swatch: var(--color-curve-quality);
+}
+
+.trackScale {
+  grid-column: 2;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.filterBar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-inline: var(--space-4) var(--space-2);
+  font-size: var(--text-sm);
+  background-color: var(--color-band-hit);
+  border-top: 1px solid var(--color-grid-major);
+}
+
+.filterBar:empty {
+  display: none;
+}
+
+/* ───────── Depth column ───────── */
+
+.depth {
+  grid-column: 2;
+  grid-row: 3;
+  position: relative;
+  border-left: 1.5px solid var(--color-text);
+  border-right: 1px solid var(--color-grid-major);
+  background-image: linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: 100% 24px;
+}
+
+.lithologyStrip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  border-left: 1px solid var(--color-grid-major);
+}
+
+.depthTick {
+  position: absolute;
+  left: 0;
+  right: 22px;
+  padding: var(--space-1) var(--space-2) 0;
+  border-top: 1.5px solid var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* ───────── Tracks ───────── */
+
+.tracks {
+  grid-column: 3;
+  grid-row: 3;
+  position: relative;
+  padding-bottom: var(--space-8);
+  border-right: 1.5px solid var(--color-text);
+}
+
+.lanes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--remarks) repeat(3, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.lanes span {
+  border-right: 1px solid var(--color-grid-major);
+  background-image:
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size:
+    10% 100%,
+    100% 24px;
+}
+
+.lanes span:last-child {
+  border-right: 0;
+}
+
+/* The description column keeps only the depth lines, not the value grid. */
+.lanes .remarksLane {
+  background-image: linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: 100% 24px;
+}
+
+/* Curves and the recording head live in the three tracks only, above the
+   band tints and never across text. */
+.curveField {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--remarks);
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.curves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.curve,
+.curveShadow {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.curveShadow {
+  stroke: var(--color-text-muted);
+  stroke-opacity: 0.3;
+  stroke-width: 1.5;
+}
+
+.curve[data-track='interface'] {
+  stroke: var(--color-curve-interface);
+}
+
+.curve[data-track='data'] {
+  stroke: var(--color-curve-data);
+}
+
+.curve[data-track='quality'] {
+  stroke: var(--color-curve-quality);
+  stroke-width: 1.5;
+}
+
+/* The recording head: where the log is being written right now. */
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed var(--color-accent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+/* ───────── Groups and intervals ───────── */
+
+.group {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-7);
+}
+
+.groupTitle {
+  display: inline-block;
+  max-width: calc(var(--remarks) - var(--space-5));
+  margin-left: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-lg);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.interval {
+  margin-block: var(--space-7) var(--space-8);
+  scroll-margin-top: calc(var(--header-height) + var(--track-head-height) + var(--space-5));
+  transition:
+    opacity var(--duration-ui) ease,
+    filter var(--duration-ui) ease;
+}
+
+.interval[data-match='false'] {
+  opacity: 0.34;
+  filter: saturate(0.3);
+}
+
+/*
+ * A zone band, not a card: the text sits in the description column; across
+ * the tracks the band is only a thin tint under the curves.
+ */
+.band {
+  --label-col: var(--remarks);
+  --fill: var(--color-band);
+  --fill-thin: var(--color-band-thin);
+
+  padding: var(--space-5) calc(100% - var(--label-col) + var(--space-5)) var(--space-4)
+    var(--space-5);
+  background-image: linear-gradient(
+    to right,
+    var(--fill) 0 var(--label-col),
+    var(--fill-thin) var(--label-col)
+  );
+  border-top: 2px solid var(--color-link);
+  border-bottom: 1px solid var(--color-border);
+  transition: border-color var(--duration-ui) ease;
+}
+
+.interval[data-match='true'] .band {
+  --fill: var(--color-band-hit);
+  --fill-thin: var(--color-band-hit-thin);
+  border-top-color: var(--color-accent);
+}
+
+.bandHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-5);
+}
+
+.intervalTitle {
+  font-size: var(--text-xl);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.intervalMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.summary {
+  margin-top: var(--space-3);
+  max-width: 64ch;
+}
+
+.role {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-4);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.chipMore {
+  min-height: 30px;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: none;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-ui) ease,
+    color var(--duration-ui) ease;
+}
+
+.chipMore:active {
+  transform: scale(0.96);
+}
+
+.chipMore[aria-expanded='true'] {
+  color: var(--color-link);
+  border-color: var(--color-link);
+}
+
+.coreStack {
+  margin-top: var(--space-5);
+}
+
+.coreStack .chips {
+  margin-top: var(--space-3);
+}
+
+.chip {
+  min-height: 30px;
+  padding: 2px 11px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-link);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) ease,
+    border-color var(--duration-ui) ease,
+    color var(--duration-ui) ease;
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chipActive {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:not(.chipActive):hover,
+  .chipMore:hover {
+    border-color: var(--color-link);
+  }
+
+  .chipMore:hover {
+    color: var(--color-link);
+  }
+}
+
+.coreToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  margin-top: var(--space-3);
+  padding: 0 var(--space-1);
+  font-weight: 600;
+  color: var(--color-link);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  transition: transform var(--duration-press) var(--ease-out);
+}
+
+.coreToggle:active {
+  transform: scale(0.97);
+}
+
+.coreToggleIcon {
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+
+.coreToggle[aria-expanded='true'] .coreToggleIcon {
+  transform: rotate(45deg);
+}
+
+/* The core panel: grid-row trick animates to the content's natural height. */
+.coreWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-panel) var(--ease-out);
+}
+
+.coreWrap[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.coreClip {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: var(--space-4);
+}
+
+.coreClip {
+  max-width: var(--remarks);
+}
+
+.core {
+  max-width: 680px;
+  margin: var(--space-4) 0 var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  filter: blur(4px);
+  transition:
+    opacity 200ms ease,
+    transform var(--duration-panel) var(--ease-out),
+    filter 200ms ease;
+}
+
+.coreWrap[data-open='true'] .core {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-duration: 280ms, var(--duration-panel), 280ms;
+}
+
+.coreTitle {
+  font-size: var(--text-base);
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: var(--space-5);
+  max-width: 68ch;
+}
+
+.highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 12px;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+/* ───────── Index in the log header ───────── */
+
+.index {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-6));
+  padding-bottom: var(--space-8);
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  font-size: var(--text-sm);
+  border-block: 1.5px solid var(--color-text);
+}
+
+.indexList {
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.indexLink {
+  position: relative;
+  display: block;
+  padding: 7px 0 7px var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--duration-ui) ease;
+}
+
+.indexLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 1.5px;
+  background-color: var(--color-border);
+  transition:
+    width var(--duration-ui) var(--ease-out),
+    background-color var(--duration-ui) ease;
+}
+
+.indexLink[aria-current] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.indexLink[aria-current]::before {
+  width: 14px;
+  background-color: var(--color-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .indexLink:hover {
+    color: var(--color-text);
+  }
+}
+
+/* ───────── Reduced motion ───────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .core,
+  .coreWrap[data-open='true'] .core {
+    transform: none;
+    filter: none;
+  }
+
+  .coreWrap {
+    transition-duration: 0ms;
+  }
+
+  .chip:active,
+  .chipMore:active,
+  .coreToggle:active {
+    transform: none;
+  }
+}
+
+/* ───────── Responsive ───────── */
+
+@media (max-width: 1080px) {
+  .log {
+    grid-template-columns: var(--log-depth) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .aside {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-right: 0;
+    padding-bottom: var(--space-8);
+  }
+
+  .index {
+    display: none;
+  }
+
+  .logHead {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .trackHead {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .depth {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .tracks {
+    grid-column: 2;
+    grid-row: 4;
+  }
+}
+
+@media (max-width: 640px) {
+  .log {
+    --log-depth: 48px;
+    --remarks: calc(100% - 84px);
+    --track-head-height: 44px;
+    padding-inline: var(--space-3);
+    padding-top: calc(var(--header-height) + var(--space-5));
+  }
+
+  .aside {
+    padding-bottom: var(--space-5);
+  }
+
+  .logHead {
+    padding-bottom: var(--space-4);
+  }
+
+  .lead {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .group {
+    padding-top: var(--space-4);
+  }
+
+  .interval {
+    margin-block: var(--space-4) var(--space-7);
+  }
+
+  .trackScale {
+    display: none;
+  }
+
+  .depthUnit {
+    font-size: 0;
+  }
+
+  .trackNames li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: var(--space-1);
+    padding-inline: var(--space-1);
+    font-size: var(--text-xs);
+  }
+
+  .trackNames li.remarksName {
+    padding-inline: var(--space-2);
+  }
+
+  .lithologyStrip {
+    width: 12px;
+  }
+
+  .depthTick {
+    right: 12px;
+    padding-inline: var(--space-1);
+    font-size: 0.6875rem;
+  }
+
+  .band {
+    padding-block: var(--space-4) var(--space-3);
+    padding-left: var(--space-3);
+  }
+
+  .intervalTitle {
+    font-size: var(--text-lg);
+  }
+
+  .summary {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  /* Three narrow tracks: the swatch and a one-letter label. */
+  .trackName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .trackShort {
+    display: block;
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+
+  .trackSwatch {
+    justify-self: center;
+    width: 14px;
+  }
+
+  .coreClip {
+    padding-inline: var(--space-2);
+  }
+
+  .core {
+    padding: var(--space-4);
+  }
+
+  .groupTitle {
+    margin-left: var(--space-2);
+    font-size: var(--text-base);
+  }
+}

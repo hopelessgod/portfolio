@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Андрей Григорьев — Frontend-разработчик (React, TypeScript)</title>
+    <meta
+      name="description"
+      content="Проекты, опыт и стек Андрея Григорьева: интерфейсы для больших внутренних систем на React и TypeScript."
+    />
+    <meta name="theme-color" content="#f3f6f5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Андрей Григорьев — Frontend-разработчик" />
+    <meta
+      property="og:description"
+      content="React, TypeScript, real-time данные, ролевые системы и UI-кит."
+    />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          var theme = dark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', dark ? '#0c1b20' : '#f3f6f5')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>Для работы сайта нужен JavaScript. / This site needs JavaScript.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

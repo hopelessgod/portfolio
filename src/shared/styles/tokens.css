@@ -1,0 +1,91 @@
+/*
+ * Design tokens. Colors come from the brand palette; everything else in the
+ * app references these variables, never raw values.
+ */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f3f6f5;
+  --color-surface: #ffffff;
+  --color-text: #10242b;
+  --color-text-muted: #52666c;
+  --color-border: #d5dedd;
+  --color-link: #0b5f6b;
+  --color-accent: #ff5a36;
+  --color-on-accent: #10242b;
+
+  /* Log paper: the grid is drawn from the border color. */
+  --color-grid: color-mix(in oklab, var(--color-border) 70%, transparent);
+  --color-grid-major: var(--color-border);
+  --color-band: color-mix(in oklab, var(--color-surface) 86%, transparent);
+  --color-band-thin: color-mix(in oklab, var(--color-surface) 30%, transparent);
+  --color-band-hit: color-mix(in oklab, var(--color-accent) 12%, var(--color-surface));
+  --color-band-hit-thin: color-mix(in oklab, var(--color-accent) 9%, transparent);
+  --color-curve-interface: var(--color-link);
+  --color-curve-data: var(--color-accent);
+  --color-curve-quality: var(--color-text);
+
+  --glass-tint: rgb(255 255 255 / 0.42);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --glass-shade: rgb(16 36 43 / 0.08);
+  --shadow-float: 0 18px 40px -18px rgb(16 36 43 / 0.28), 0 2px 6px -2px rgb(16 36 43 / 0.12);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0c1b20;
+  --color-surface: #13272e;
+  --color-text: #e6efee;
+  --color-text-muted: #93a8ac;
+  --color-border: #25404a;
+  --color-link: #5cc4cf;
+  --color-accent: #ff5a36;
+  --color-on-accent: #0c1b20;
+
+  --color-curve-quality: #e6efee;
+
+  --glass-tint: rgb(19 39 46 / 0.46);
+  --glass-edge: rgb(230 239 238 / 0.22);
+  --glass-shade: rgb(0 0 0 / 0.3);
+  --shadow-float: 0 22px 48px -20px rgb(0 0 0 / 0.7), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+}
+
+:root {
+  --font-sans: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  --text-display: clamp(2.5rem, 1.7rem + 2.9vw, 4.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  --header-height: 64px;
+  --log-aside: clamp(280px, 24vw, 340px);
+  --log-depth: 76px;
+  --page-gutter: clamp(1rem, 0.4rem + 2.4vw, 3rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 140ms;
+  --duration-ui: 220ms;
+  --duration-panel: 380ms;
+}
